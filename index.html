@@ -81,7 +81,8 @@ function checkBuild(data,cls,build){
 <script>
 (function(){
 var DATA=JSON.parse(document.getElementById('data').textContent);
-var SPR=document.getElementById('sprite').textContent;
+var SPR=(function(){var d=document.getElementById('sprite').textContent,u=d;try{var b=atob(d.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);u=URL.createObjectURL(new Blob([a],{type:'image/webp'}))}catch(e){}
+  var st=document.createElement('style');st.textContent='.ico{background-image:url("'+u+'")}';document.head.appendChild(st);document.getElementById('sprite').textContent='';return u})();
 var R=DATA.rules,SP=DATA.sprite,PITCH=64,PADL=24;
 var cur=0,ranks=[];/* ranks[tree][talentIndex] */
 function $(i){return document.getElementById(i)}
@@ -149,7 +150,7 @@ function draw(){
       if(!ok&&rk===0)n.className='node locked';
       n.style.left=(p[0]-24)+'px';n.style.top=(p[1]-24)+'px';n.tabIndex=0;n.setAttribute('aria-label',x.n+' rank '+rk+' of '+x.m);
       var ic=document.createElement('div');ic.className='ico';
-      if(x.i!==undefined){var s=48/SP.cell,sc=SP.cols*48;ic.style.backgroundImage='url('+SPR+')';ic.style.backgroundSize=sc+'px auto';ic.style.backgroundPosition='-'+((x.i%SP.cols)*48)+'px -'+(Math.floor(x.i/SP.cols)*48)+'px'}
+      if(x.i!==undefined){var s=48/SP.cell,sc=SP.cols*48;ic.style.backgroundSize=sc+'px auto';ic.style.backgroundPosition='-'+((x.i%SP.cols)*48)+'px -'+(Math.floor(x.i/SP.cols)*48)+'px'}
       else{ic.style.display='flex';ic.style.alignItems='center';ic.style.justifyContent='center';ic.textContent=x.n.charAt(0)}
       n.appendChild(ic);var b=document.createElement('div');b.className='rk';b.textContent=rk+'/'+x.m;n.appendChild(b);
       var lp=null,fired=false;
